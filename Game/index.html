@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Voopo City</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="game" aria-label="Ciudad de Voopo"></canvas>
+<div id="hud" hidden>
+ <div class="stats"><div class="stat"><b>VIDA</b><div class="track"><i id="hp"></i></div></div><div class="stat"><b>HAMBRE</b><div class="track"><i id="food"></i></div></div><div class="stat"><b>ENERGÍA</b><div class="track"><i id="energy"></i></div></div></div>
+ <div class="clock"><span id="clock">DÍA 1 · 22:00</span><strong id="wanted">● ○ ○</strong></div>
+ <canvas id="minimap" width="120" height="84" hidden aria-label="Minimapa"></canvas><button id="pause" aria-label="Pausa">Ⅱ</button>
+ <div id="objective">Busca a dantek202</div>
+ <div id="alert" role="status"></div><div id="dialog" hidden><strong id="speaker"></strong><p id="speech"></p></div>
+ <div id="hint"></div>
+ <div id="stick"><div id="nub"></div></div>
+ <div id="actions"><button id="eat" aria-label="Comer">+<small>COMER</small></button><button id="run" aria-label="Correr">»<small>CORRER</small></button><button id="act" aria-label="Interactuar">A<small>ACCIÓN</small></button></div>
+ <div id="supplies">CAJAS <b id="count">0/3</b> · COMIDA <b id="rations">1</b> · <span class="coin">●</span> <b id="coins">60</b></div><button id="crystal" aria-label="Usar cristal">◆ <span id="crystal-count">0</span></button><button id="heal" aria-label="Usar botiquín">✚ <span id="kit-count">0</span></button>
+</div>
+<section id="menu" class="screen"><div class="menu-inner"><span class="eyebrow">CUARTEL DE LA RESISTENCIA</span><h1>VOOPO<br><em>CITY</em><span>.</span></h1><p id="menu-description">La ciudad está bajo su control.<br>Sobrevive a la noche.</p><button id="start" class="primary">NUEVA PARTIDA <span>→</span></button><button id="resume" hidden>CONTINUAR</button><p class="fine">PROTOTIPO 0.1 · JUEGO ORIGINAL DE FICCIÓN</p></div></section>
+<section id="end" class="screen" hidden><div class="menu-inner"><span class="eyebrow" id="end-eyebrow">VOOPO CITY</span><h2 id="end-title"></h2><p id="end-text"></p><button class="primary" id="retry">VOLVER A JUGAR →</button><button id="restart" hidden>NUEVA PARTIDA</button></div></section>
+<section id="shop" class="shop" hidden><div class="shop-header"><canvas id="portrait" width="16" height="20"></canvas><div><b id="merchant"></b><div id="merchant-role"></div></div><div id="shop-money"></div><button id="close-shop" aria-label="Cerrar tienda">×</button></div><p id="merchant-speech"></p><div id="stock"></div><p id="shop-message" role="status"></p></section><script src="simulation.js"></script><script src="skins.js"></script><script src="game.js"></script></body></html>
