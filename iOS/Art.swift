@@ -28,7 +28,7 @@ enum Art {
             if dir == .left || dir == .right {
                 let right=dir == .right
                 // The narrow side is the actual side of the texture, with the front corner visible.
-                part(right ? 0:16,8,right ? 32:48,8,8,x+4,y)
+                part(right ? 0:16,8,right ? 32:48,8,8,8,x+4,y)
                 part(right ? 16:28,20,right ? 16:28,36,4,12,x+6,y+8)
                 part(right ? 40:44+arm,20,right ? 40:44+arm,36,4,12,x+5+(gait>0 ? 1:0),y+8)
                 part(right ? 0:8,20,right ? 0:8,36,4,12,x+5+gait,y+20)
