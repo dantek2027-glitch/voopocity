@@ -1,18 +1,19 @@
 # Voopo City
 
-Una aventura de supervivencia retro 2D de ficción. Prototipo 0.1.
+Aventura 2D de ficción. Prototipo **0.2**, aplicación iOS nativa hecha con Swift, UIKit y SpriteKit.
 
-- Primera misión: hablar con dantek202, recuperar tres cajas en la ciudad y regresar al refugio.
-- Tienda de dantek202, PedroPony, killermidasyt y Ankor, inventario, monedas, salud, hambre, stamina.
-- Réferi patrulla la ciudad y persigue al jugador cuando lo detecta. Captura con pérdida de parte del inventario.
-- Texturas de los personajes a partir de los PNG de referencia suministrados por el creador del proyecto.
-- Juego offline, sin cuentas ni servicios externos.
+- Escenarios originales ilustrados de la ciudad y el refugio.
+- NPCs con texturas suministradas por el creador, modelos 2D direccionales animados.
+- Primera misión: hablar con dantek202, recuperar tres cajas y regresar al refugio.
+- Tiendas, monedas, inventario, salud, hambre, energía y protección.
+- Referi_ patrulla la ciudad, detecta y persigue. Baneo con pérdida parcial del inventario.
+- Controles multitáctiles nativos, minimapa, partículas de lluvia y efectos de cristales; sin WebView, selección de texto, cuentas, red ni JIT.
 
 ## iOS
-La acción **Build Voopo City IPA** compila una app para iOS 15+ arm64. Descarga el artefacto, extrae VoopoCity.ipa e instálalo con SideStore. No requiere JIT. El juego usa una vista web local a pantalla completa; las mecánicas son multiplataforma.
+GitHub Actions **Build Voopo City IPA** compila para iOS 15+ arm64. Descarga el artefacto, extrae VoopoCity.ipa e instálalo con SideStore. El identificador se mantiene para actualizar la instalación de la versión 0.1.
 
-## Controles
-Joystick para moverse, ACCIÓN para hablar, recoger y pasar al refugio, CORRER para sprint, COMER para usar raciones, ◆ para activar cristales y ✚ para botiquines. En PC (vista web local): WASD/flechas, E, Shift, F, Q, H y Esc.
+## PC
+La versión experimental anterior en HTML se conserva en Game/. La versión nueva de SpriteKit es específica para iOS; el modelo Swift de juego puede reutilizarse al adaptar el juego.
 
 ## Pruebas
-`node tests/simulation.test.cjs`. Prototipo, no un juego terminado. Arte y mapa simplificados respecto a los bocetos.
+`node tests/simulation.test.cjs` (versión web), `swiftc iOS/Model.swift tests/NativeModelTests.swift -o /tmp/voopo-tests && /tmp/voopo-tests` (versión nativa).

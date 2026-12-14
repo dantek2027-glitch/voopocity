@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'Game/**'
+      - 'Assets/**'
       - 'iOS/**'
       - 'tests/**'
       - '.github/workflows/build.yml'
@@ -27,11 +28,15 @@ jobs:
         run: |
           if [ -d /Applications/Xcode_26.3.app ]; then sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer; fi
           xcodebuild -version
+      - name: Test Swift game model
+        run: |
+          swiftc iOS/Model.swift tests/NativeModelTests.swift -o /tmp/voopo-tests
+          /tmp/voopo-tests
       - name: Build IPA
         run: bash iOS/build.sh
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: VoopoCity-iOS-v0.1
+          name: VoopoCity-iOS-v0.2
           path: build/VoopoCity.ipa
           if-no-files-found: error
